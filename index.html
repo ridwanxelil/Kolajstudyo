@@ -35,14 +35,14 @@ header{
 }
 .hdr{display:flex;gap:4px;align-items:center;flex-wrap:wrap;flex:1;justify-content:flex-end}
 .btn{
-  display:inline-flex;align-items:center;gap:3px;padding:5px 10px;
-  border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;padding:6px 12px;
+  border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;
   border:none;font-family:'DM Sans',sans-serif;transition:all .15s;
   white-space:nowrap;
 }
 .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
 .btn-ghost:hover{background:var(--surface2);color:var(--text)}
-.btn-accent{background:var(--accent);color:#000;border:none}
+.btn-accent{background:var(--accent);color:#000;border:none;font-weight:600}
 .btn-accent:hover{filter:brightness(1.1)}
 .btn-danger{background:var(--danger);color:#fff;border:none}
 .btn-danger:hover{filter:brightness(1.1)}
@@ -54,7 +54,23 @@ select.sz{
 select.sz:focus{outline:none;border-color:var(--accent)}
 
 /* MENU TOGGLE */
-.menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);cursor:pointer;padding:4px 8px;border-radius:6px;font-size:16px}
+.menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);cursor:pointer;padding:6px 10px;border-radius:7px;font-size:16px;align-items:center;justify-content:center}
+.panel-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);cursor:pointer;padding:6px 10px;border-radius:7px;font-size:16px;align-items:center;justify-content:center}
+
+/* BOTTOM NAV (mobile only) */
+.bottom-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;height:56px;
+  background:var(--surface);border-top:1px solid var(--border);
+  z-index:300;align-items:center;justify-content:space-around;padding:0 8px;
+}
+.bnav-btn{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:none;border:none;color:var(--muted);cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:9px;font-weight:500;
+  padding:6px 12px;border-radius:8px;transition:all .15s;min-width:50px;
+}
+.bnav-btn:hover,.bnav-btn.active{color:var(--accent);background:rgba(232,197,71,.08)}
+.bnav-btn svg{width:20px;height:20px}
 
 /* APP */
 .app{display:flex;flex:1;overflow:hidden;gap:0}
@@ -71,8 +87,8 @@ select.sz:focus{outline:none;border-color:var(--accent)}
 
 .ps{padding:12px;border-bottom:1px solid var(--border);flex-shrink:0}
 .plb{
-  font-size:9px;font-weight:600;letter-spacing:0.8px;
-  text-transform:uppercase;color:var(--muted);margin-bottom:8px;flex-shrink:0;
+  font-size:10px;font-weight:700;letter-spacing:0.9px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:9px;flex-shrink:0;
 }
 .layouts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .lbtn{
@@ -83,25 +99,25 @@ select.sz:focus{outline:none;border-color:var(--accent)}
 .lbtn:hover{border-color:var(--accent)}
 .lbtn.active{border-color:var(--accent);background:rgba(232,197,71,.09)}
 .lbtn svg{width:22px;height:22px}
-.bgc{display:flex;gap:5px;flex-wrap:wrap}
-.cdot{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .13s;flex-shrink:0}
+.bgc{display:flex;gap:6px;flex-wrap:wrap}
+.cdot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .13s;flex-shrink:0}
 .cdot:hover,.cdot.active{border-color:var(--accent);transform:scale(1.1)}
 .cdot.custom{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
-.srow{display:flex;flex-direction:column;gap:4px}
-.slbl{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
+.srow{display:flex;flex-direction:column;gap:5px}
+.slbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:500}
 input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
-.lib{flex:1;overflow-y:auto;padding:8px;min-height:0}
+.lib{flex-shrink:0;padding:8px;}
 .lib::-webkit-scrollbar{width:4px}
 .lib::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
 .lib::-webkit-scrollbar-thumb:hover{background:var(--accent)}
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .thumb{
-  aspect-ratio:1;border-radius:6px;overflow:hidden;cursor:grab;
+  border-radius:7px;overflow:hidden;cursor:grab;
   border:1.5px solid var(--border);position:relative;transition:all .13s;
   background:var(--surface2);
 }
 .thumb:hover{border-color:var(--accent)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.thumb img{width:100%;height:auto;display:block;pointer-events:none;min-height:40px;}
 .tdel{
   position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;
   background:rgba(0,0,0,.75);border:none;color:#fff;cursor:pointer;font-size:9px;
@@ -161,18 +177,18 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 .pr::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 
 .ci{padding:12px;border-bottom:1px solid var(--border);flex-shrink:0}
-.ci h4{font-size:11px;font-weight:600;margin-bottom:3px}
-.ci p{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci h4{font-size:12px;font-weight:600;margin-bottom:4px}
+.ci p{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 12px 8px}
 .fbtn{
-  padding:4px 0;border-radius:6px;font-size:9px;font-weight:500;cursor:pointer;
+  padding:6px 0;border-radius:6px;font-size:10px;font-weight:500;cursor:pointer;
   border:1.5px solid var(--border);background:var(--surface2);color:var(--muted);
   text-align:center;transition:all .13s;font-family:'DM Sans',sans-serif;
 }
 .fbtn:hover{border-color:var(--accent);color:var(--text)}
 .fbtn.active{border-color:var(--accent);background:rgba(232,197,71,.08);color:var(--accent)}
-.tbtns{display:flex;gap:4px;padding:0 12px 8px;flex-wrap:wrap}
-.tbtns .btn{flex:1;justify-content:center;font-size:12px;padding:4px 0;min-width:35px}
+.tbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 8px}
+.tbtns .btn{justify-content:center;font-size:14px;padding:8px 4px;min-width:0;border-radius:8px;}
 
 /* toast */
 #toast{
@@ -195,47 +211,63 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 @media (max-width: 768px) {
   header{padding:0 8px;height:48px}
   .logo{font-size:14px}
-  .btn{padding:4px 8px;font-size:10px}
+  .btn{padding:5px 10px;font-size:11px}
   .menu-toggle{display:inline-flex}
+  .panel-toggle{display:inline-flex}
+  
+  /* Hide some header buttons on mobile to save space */
+  #undoBtn span, #redoBtn span, #resetBtn span { display:none; }
   
   :root{--sidebar-width: var(--sidebar-mobile)}
   
   .pl, .pr{
-    position:fixed;top:52px;width:100%;height:calc(100vh - 52px);
+    position:fixed;top:52px;width:100%;height:calc(100vh - 52px - 56px);
     max-width:var(--sidebar-mobile);border:none;border-right:1px solid var(--border);
     transform:translateX(-100%);z-index:100;
   }
   
   .pl.open{transform:translateX(0)}
+  .pr{transform:translateX(calc(100vw + var(--sidebar-mobile)))}
   .pr.open{transform:translateX(calc(100vw - var(--sidebar-mobile)))}
   
   .app{gap:0}
-  .ca{width:100%}
+  .ca{width:100%;padding-bottom:56px}
   
   .zkey{display:none}
-  .zbar{font-size:9px;padding:4px 8px;gap:4px;bottom:10px}
+  .zbar{font-size:9px;padding:4px 8px;gap:4px;bottom:66px}
   
   .ps{padding:10px}
   .layouts{grid-template-columns:repeat(3,1fr)}
   
-  input[type=range]{height:24px}
+  input[type=range]{height:28px;touch-action:pan-x}
+  
+  /* Larger touch targets on mobile */
+  .btn{min-height:38px}
+  .bnav-btn{min-height:44px}
+  .tbtns .btn{min-height:44px;font-size:13px}
+  .fbtn{padding:10px 0;font-size:11px}
+  .lbtn{min-height:44px}
+  .cdot{width:28px;height:28px}
+  
+  /* Show bottom nav */
+  .bottom-nav{display:flex}
 }
 
 @media (max-width: 480px) {
   header{padding:0 6px;height:44px}
   .logo{font-size:12px;min-width:80px}
-  .btn{padding:3px 6px;font-size:9px}
+  .btn{padding:4px 8px;font-size:10px}
   select.sz{padding:3px 4px;font-size:9px}
   
-  :root{--sidebar-mobile: 160px}
+  :root{--sidebar-mobile: 200px}
   
   .zbar{font-size:8px;padding:3px 6px}
   #zvl{font-size:10px}
   
   .ps{padding:8px}
-  .plb{font-size:8px;margin-bottom:6px}
+  .plb{font-size:9px;margin-bottom:6px}
   .srow{gap:3px}
-  .slbl{font-size:9px}
+  .slbl{font-size:10px}
 }
 
 /* Util */
@@ -247,7 +279,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 
 <header>
   <span class="logo">✦ RX Online Kolaj Stüdyo</span>
-  <button class="menu-toggle" id="menuToggle" title="Menüyü aç">☰</button>
+  <button class="menu-toggle" id="menuToggle" title="Sol Menü">☰</button>
   <div class="hdr">
     <select class="sz" id="cvsz">
       <option value="800x800">800×800</option>
@@ -256,14 +288,50 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       <option value="1920x1080" selected>1920×1080</option>
       <option value="1080x1920">1080×1920</option>
     </select>
-    <button class="btn btn-ghost" id="undoBtn" title="Geri Al (Ctrl+Z)">↶</button>
-    <button class="btn btn-ghost" id="redoBtn" title="İleri Al (Ctrl+Y)">↷</button>
-    <button class="btn btn-ghost" id="resetBtn" title="Sıfırla">↻</button>
-    <button class="btn btn-ghost" id="saveBtn" title="Kaydet">💾</button>
-    <button class="btn btn-ghost" id="loadBtn" title="Yükle">📂</button>
-    <button class="btn btn-accent" id="exportBtn" title="PNG İndir">⬇</button>
+    <button class="btn btn-ghost" id="undoBtn" title="Geri Al (Ctrl+Z)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+    </button>
+    <button class="btn btn-ghost" id="redoBtn" title="İleri Al (Ctrl+Y)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+    </button>
+    <button class="btn btn-ghost" id="resetBtn" title="Sıfırla">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <button class="btn btn-ghost" id="saveBtn" title="Kaydet">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+    </button>
+    <button class="btn btn-ghost" id="loadBtn" title="Yükle">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    </button>
+    <button class="btn btn-accent" id="exportBtn" title="PNG olarak İndir">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>İndir</span>
+    </button>
+    <button class="panel-toggle" id="panelToggle" title="Sağ Panel">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+    </button>
   </div>
 </header>
+
+<!-- BOTTOM NAV (mobile) -->
+<nav class="bottom-nav" id="bottomNav">
+  <button class="bnav-btn" id="bnav-layouts" onclick="bottomNavOpen('pl')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+    Düzen
+  </button>
+  <button class="bnav-btn" id="bnav-photos" onclick="bottomNavOpen('pl','photos')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    Fotoğraf
+  </button>
+  <button class="bnav-btn" id="bnav-filters" onclick="bottomNavOpen('pr')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+    Ayarlar
+  </button>
+  <button class="bnav-btn" onclick="exportPNG()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    İndir
+  </button>
+</nav>
 
 <div class="app">
 
@@ -354,12 +422,24 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     </div>
     
     <div class="ps">
-      <div class="plb">Döndür/Çevir</div>
+      <div class="plb">Döndür / Çevir</div>
       <div class="tbtns">
-        <button class="btn btn-ghost" onclick="rotCell(-90)" title="Sol 90°">↺</button>
-        <button class="btn btn-ghost" onclick="rotCell(90)" title="Sağ 90°">↻</button>
-        <button class="btn btn-ghost" onclick="flipCell('h')" title="Yatay">⇔</button>
-        <button class="btn btn-ghost" onclick="flipCell('v')" title="Dikey">⇕</button>
+        <button class="btn btn-ghost" onclick="rotCell(-90)" title="Sol 90°">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+          ↺ Sol
+        </button>
+        <button class="btn btn-ghost" onclick="rotCell(90)" title="Sağ 90°">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
+          ↻ Sağ
+        </button>
+        <button class="btn btn-ghost" onclick="flipCell('h')" title="Yatay Çevir">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3"/><line x1="12" y1="20" x2="12" y2="4"/></svg>
+          ⇔ Yatay
+        </button>
+        <button class="btn btn-ghost" onclick="flipCell('v')" title="Dikey Çevir">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+          ⇕ Dikey
+        </button>
       </div>
     </div>
     
@@ -1324,10 +1404,16 @@ function loadProject(name) {
 //  EXPORT
 // ══════════════════════════════════════════════════════
 function exportPNG() {
+  // Save current selection, render without selection border, then restore
+  const savedSel = S.sel;
+  S.sel = null;
+  render();
   const a = document.createElement('a');
   a.download = 'kolaj.png';
   a.href = cv.toDataURL('image/png');
   a.click();
+  S.sel = savedSel;
+  render();
   toast('PNG indirildi ✓');
 }
 
@@ -1359,15 +1445,58 @@ function toast(msg) {
 //  MOBILE MENU
 // ══════════════════════════════════════════════════════
 document.getElementById('menuToggle').addEventListener('click', () => {
+  const isOpen = pl.classList.contains('open');
   pl.classList.toggle('open');
-  if (window.innerWidth <= 768) pr.classList.remove('open');
+  pr.classList.remove('open');
+  updateBottomNavActive(isOpen ? null : 'pl');
 });
+
+document.getElementById('panelToggle').addEventListener('click', () => {
+  const isOpen = pr.classList.contains('open');
+  pr.classList.toggle('open');
+  pl.classList.remove('open');
+  updateBottomNavActive(isOpen ? null : 'pr');
+});
+
+function bottomNavOpen(panel, section) {
+  if (panel === 'pl') {
+    const isOpen = pl.classList.contains('open');
+    if (isOpen) { pl.classList.remove('open'); updateBottomNavActive(null); }
+    else { pl.classList.add('open'); pr.classList.remove('open'); updateBottomNavActive('pl'); }
+    if (section === 'photos' && !pl.classList.contains('open') === false) {
+      // scroll to photos section
+      const libEl = document.querySelector('.lib');
+      if (libEl) setTimeout(() => libEl.scrollIntoView({behavior:'smooth'}), 100);
+    }
+  } else {
+    const isOpen = pr.classList.contains('open');
+    if (isOpen) { pr.classList.remove('open'); updateBottomNavActive(null); }
+    else { pr.classList.add('open'); pl.classList.remove('open'); updateBottomNavActive('pr'); }
+  }
+}
+
+function updateBottomNavActive(active) {
+  document.getElementById('bnav-layouts').classList.toggle('active', active === 'pl');
+  document.getElementById('bnav-filters').classList.toggle('active', active === 'pr');
+  const photosBtn = document.getElementById('bnav-photos');
+  if (photosBtn) photosBtn.classList.toggle('active', active === 'pl');
+}
 
 // Close panels when clicking outside
 document.addEventListener('click', e => {
-  if (!pl.contains(e.target) && !document.getElementById('menuToggle').contains(e.target)) {
+  if (window.innerWidth > 768) return;
+  const menuToggle = document.getElementById('menuToggle');
+  const panelToggle = document.getElementById('panelToggle');
+  const bottomNav = document.getElementById('bottomNav');
+  if (!pl.contains(e.target) && !menuToggle.contains(e.target) && !bottomNav.contains(e.target)) {
     pl.classList.remove('open');
   }
+  if (!pr.contains(e.target) && !panelToggle.contains(e.target) && !bottomNav.contains(e.target)) {
+    pr.classList.remove('open');
+  }
+  updateBottomNavActive(
+    pl.classList.contains('open') ? 'pl' : pr.classList.contains('open') ? 'pr' : null
+  );
 });
 
 // ══════════════════════════════════════════════════════
