@@ -2,8 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RX Kolaj Stüdyo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>RX Online Kolaj Stüdyo</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
 
@@ -11,58 +11,120 @@
   --bg:#0d0d0d; --surface:#161616; --surface2:#1e1e1e;
   --border:#2a2a2a; --accent:#e8c547; --accent2:#f0854a;
   --text:#f0ede8; --muted:#777; --danger:#e05252;
+  --sidebar-width: 216px; --sidebar-mobile: 180px;
 }
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none}
+body{
+  font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);
+  height:100vh;display:flex;flex-direction:column;overflow:hidden;user-select:none;
+  -webkit-user-select:none;-webkit-touch-callout:none;
+}
 
 /* HEADER */
-header{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:52px;border-bottom:1px solid var(--border);background:var(--surface);flex-shrink:0;z-index:200}
-.logo{font-family:'DM Serif Display',serif;font-size:20px;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hdr{display:flex;gap:7px;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:7px;font-size:12px;font-weight:500;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .15s}
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;height:52px;border-bottom:1px solid var(--border);
+  background:var(--surface);flex-shrink:0;z-index:200;gap:8px;
+}
+.logo{
+  font-family:'DM Serif Display',serif;font-size:18px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  min-width:0;
+}
+.hdr{display:flex;gap:4px;align-items:center;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.btn{
+  display:inline-flex;align-items:center;gap:3px;padding:5px 10px;
+  border-radius:6px;font-size:11px;font-weight:500;cursor:pointer;
+  border:none;font-family:'DM Sans',sans-serif;transition:all .15s;
+  white-space:nowrap;
+}
 .btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
 .btn-ghost:hover{background:var(--surface2);color:var(--text)}
-.btn-accent{background:var(--accent);color:#000}
+.btn-accent{background:var(--accent);color:#000;border:none}
 .btn-accent:hover{filter:brightness(1.1)}
-.btn-danger{background:var(--danger);color:#fff}
+.btn-danger{background:var(--danger);color:#fff;border:none}
 .btn-danger:hover{filter:brightness(1.1)}
-select.sz{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:5px 8px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif}
+select.sz{
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text);border-radius:6px;padding:4px 6px;font-size:11px;
+  cursor:pointer;font-family:'DM Sans',sans-serif;
+}
 select.sz:focus{outline:none;border-color:var(--accent)}
 
+/* MENU TOGGLE */
+.menu-toggle{display:none;background:none;border:1px solid var(--border);color:var(--text);cursor:pointer;padding:4px 8px;border-radius:6px;font-size:16px}
+
 /* APP */
-.app{display:flex;flex:1;overflow:hidden}
+.app{display:flex;flex:1;overflow:hidden;gap:0}
 
 /* LEFT PANEL */
-.pl{width:216px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
+.pl{
+  width:var(--sidebar-width);flex-shrink:0;background:var(--surface);
+  border-right:1px solid var(--border);display:flex;flex-direction:column;
+  overflow-y:auto;transition:transform .3s ease;
+}
 .pl::-webkit-scrollbar{width:4px}
 .pl::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
 .pl::-webkit-scrollbar-thumb:hover{background:var(--accent)}
-.ps{padding:12px 13px 10px;border-bottom:1px solid var(--border);flex-shrink:0}
-.plb{font-size:10px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);margin-bottom:9px;flex-shrink:0}
+
+.ps{padding:12px;border-bottom:1px solid var(--border);flex-shrink:0}
+.plb{
+  font-size:9px;font-weight:600;letter-spacing:0.8px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:8px;flex-shrink:0;
+}
 .layouts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.lbtn{aspect-ratio:1;border-radius:6px;cursor:pointer;background:var(--surface2);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .13s}
+.lbtn{
+  aspect-ratio:1;border-radius:6px;cursor:pointer;background:var(--surface2);
+  border:1.5px solid var(--border);display:flex;align-items:center;
+  justify-content:center;transition:all .13s;
+}
 .lbtn:hover{border-color:var(--accent)}
 .lbtn.active{border-color:var(--accent);background:rgba(232,197,71,.09)}
-.lbtn svg{width:26px;height:26px}
+.lbtn svg{width:22px;height:22px}
 .bgc{display:flex;gap:5px;flex-wrap:wrap}
-.cdot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .13s;flex-shrink:0}
-.cdot:hover,.cdot.active{border-color:var(--accent);transform:scale(1.15)}
+.cdot{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:all .13s;flex-shrink:0}
+.cdot:hover,.cdot.active{border-color:var(--accent);transform:scale(1.1)}
 .cdot.custom{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
-.srow{display:flex;flex-direction:column;gap:5px}
-.slbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.srow{display:flex;flex-direction:column;gap:4px}
+.slbl{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
 input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
-.lib{flex:1;overflow-y:auto;padding:9px 13px;min-height:0}
+.lib{flex:1;overflow-y:auto;padding:8px;min-height:0}
 .lib::-webkit-scrollbar{width:4px}
 .lib::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
 .lib::-webkit-scrollbar-thumb:hover{background:var(--accent)}
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.thumb{aspect-ratio:1;border-radius:6px;overflow:hidden;cursor:grab;border:1.5px solid var(--border);position:relative;transition:all .13s;background:var(--surface2)}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.thumb{
+  aspect-ratio:1;border-radius:6px;overflow:hidden;cursor:grab;
+  border:1.5px solid var(--border);position:relative;transition:all .13s;
+  background:var(--surface2);
+}
 .thumb:hover{border-color:var(--accent)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.tdel{position:absolute;top:3px;right:3px;width:17px;height:17px;border-radius:50%;background:rgba(0,0,0,.75);border:none;color:#fff;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .13s}
+.tdel{
+  position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;
+  background:rgba(0,0,0,.75);border:none;color:#fff;cursor:pointer;font-size:9px;
+  display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .13s;
+}
 .thumb:hover .tdel{opacity:1}
-.addbtn{aspect-ratio:1;border-radius:6px;border:1.5px dashed var(--border);background:transparent;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-family:'DM Sans',sans-serif;transition:all .13s}
+.addbtn{
+  aspect-ratio:1;border-radius:6px;border:1.5px dashed var(--border);
+  background:transparent;color:var(--muted);cursor:pointer;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:9px;font-family:'DM Sans',sans-serif;transition:all .13s;
+}
 .addbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* TABS */
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--border);flex-shrink:0;overflow-x:auto}
+.tab{
+  padding:6px 10px;border-radius:4px;font-size:10px;cursor:pointer;
+  background:var(--surface2);color:var(--muted);border:1px solid transparent;
+  transition:all .13s;white-space:nowrap;flex-shrink:0;
+}
+.tab:hover{color:var(--text);border-color:var(--border)}
+.tab.active{background:var(--border);color:var(--accent);border-color:var(--accent)}
 
 /* CANVAS AREA */
 .ca{flex:1;background:#0a0a0a;position:relative;overflow:hidden;cursor:default}
@@ -72,82 +134,163 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 #cv{display:block;box-shadow:0 16px 70px rgba(0,0,0,.85)}
 
 /* zoom bar */
-.zbar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:30px;padding:5px 13px;font-size:11px;color:var(--muted);z-index:10;white-space:nowrap}
-.zbar button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:15px;line-height:1;padding:0 2px;transition:color .13s}
+.zbar{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:1px solid var(--border);border-radius:30px;padding:5px 13px;
+  font-size:10px;color:var(--muted);z-index:10;white-space:nowrap;
+  flex-wrap:wrap;justify-content:center;
+}
+.zbar button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;line-height:1;padding:0 2px;transition:color .13s}
 .zbar button:hover{color:var(--accent)}
-#zvl{min-width:36px;text-align:center;color:var(--text);font-weight:600}
+#zvl{min-width:35px;text-align:center;color:var(--text);font-weight:600}
 .zsep{color:var(--border)}
-.zkey{font-size:9px;color:var(--muted);opacity:.65}
+.zkey{font-size:8px;color:var(--muted);opacity:.6;display:none}
 
 /* drop hint */
 .drophint{position:absolute;inset:0;background:rgba(232,197,71,.05);border:2px dashed var(--accent);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--accent);font-weight:500;pointer-events:none;opacity:0;transition:opacity .18s;z-index:50}
 .ca.dov .drophint{opacity:1}
 
 /* RIGHT PANEL */
-.pr{width:198px;flex-shrink:0;background:var(--surface);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
+.pr{
+  width:198px;flex-shrink:0;background:var(--surface);border-left:1px solid var(--border);
+  display:flex;flex-direction:column;overflow-y:auto;transition:transform .3s ease;
+}
 .pr::-webkit-scrollbar{width:4px}
 .pr::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
 .pr::-webkit-scrollbar-thumb:hover{background:var(--accent)}
-.ci{padding:13px;border-bottom:1px solid var(--border)}
-.ci h4{font-size:12px;font-weight:600;margin-bottom:3px}
-.ci p{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:0 13px 9px}
-.fbtn{padding:5px 0;border-radius:6px;font-size:10px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:var(--surface2);color:var(--muted);text-align:center;transition:all .13s;font-family:'DM Sans',sans-serif}
+
+.ci{padding:12px;border-bottom:1px solid var(--border);flex-shrink:0}
+.ci h4{font-size:11px;font-weight:600;margin-bottom:3px}
+.ci p{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:0 12px 8px}
+.fbtn{
+  padding:4px 0;border-radius:6px;font-size:9px;font-weight:500;cursor:pointer;
+  border:1.5px solid var(--border);background:var(--surface2);color:var(--muted);
+  text-align:center;transition:all .13s;font-family:'DM Sans',sans-serif;
+}
 .fbtn:hover{border-color:var(--accent);color:var(--text)}
 .fbtn.active{border-color:var(--accent);background:rgba(232,197,71,.08);color:var(--accent)}
-.tbtns{display:flex;gap:5px;padding:0 13px 8px}
-.tbtns .btn{flex:1;justify-content:center;font-size:14px;padding:5px 0}
+.tbtns{display:flex;gap:4px;padding:0 12px 8px;flex-wrap:wrap}
+.tbtns .btn{flex:1;justify-content:center;font-size:12px;padding:4px 0;min-width:35px}
 
 /* toast */
-#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--surface2);border:1px solid var(--border);border-radius:30px;padding:7px 18px;font-size:12px;color:var(--text);transition:transform .25s ease;z-index:999;white-space:nowrap}
+#toast{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(70px);
+  background:var(--surface2);border:1px solid var(--border);border-radius:30px;
+  padding:7px 18px;font-size:11px;color:var(--text);transition:transform .25s ease;
+  z-index:999;white-space:nowrap;
+}
 #toast.show{transform:translateX(-50%) translateY(0)}
 
 /* modal */
 .mo{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .18s}
 .mo.open{opacity:1;pointer-events:all}
-.md{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;min-width:220px}
-.md h3{font-size:13px;margin-bottom:12px}
-.md input[type=color]{width:100%;height:38px;border:none;border-radius:6px;cursor:pointer}
+.md{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;min-width:220px;max-width:90vw;max-height:80vh;overflow-y:auto}
+.md h3{font-size:12px;margin-bottom:12px;font-weight:600}
+.md input[type=color]{width:100%;height:36px;border:none;border-radius:6px;cursor:pointer}
 .ma{display:flex;gap:7px;margin-top:12px;justify-content:flex-end}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  header{padding:0 8px;height:48px}
+  .logo{font-size:14px}
+  .btn{padding:4px 8px;font-size:10px}
+  .menu-toggle{display:inline-flex}
+  
+  :root{--sidebar-width: var(--sidebar-mobile)}
+  
+  .pl, .pr{
+    position:fixed;top:52px;width:100%;height:calc(100vh - 52px);
+    max-width:var(--sidebar-mobile);border:none;border-right:1px solid var(--border);
+    transform:translateX(-100%);z-index:100;
+  }
+  
+  .pl.open{transform:translateX(0)}
+  .pr.open{transform:translateX(calc(100vw - var(--sidebar-mobile)))}
+  
+  .app{gap:0}
+  .ca{width:100%}
+  
+  .zkey{display:none}
+  .zbar{font-size:9px;padding:4px 8px;gap:4px;bottom:10px}
+  
+  .ps{padding:10px}
+  .layouts{grid-template-columns:repeat(3,1fr)}
+  
+  input[type=range]{height:24px}
+}
+
+@media (max-width: 480px) {
+  header{padding:0 6px;height:44px}
+  .logo{font-size:12px;min-width:80px}
+  .btn{padding:3px 6px;font-size:9px}
+  select.sz{padding:3px 4px;font-size:9px}
+  
+  :root{--sidebar-mobile: 160px}
+  
+  .zbar{font-size:8px;padding:3px 6px}
+  #zvl{font-size:10px}
+  
+  .ps{padding:8px}
+  .plb{font-size:8px;margin-bottom:6px}
+  .srow{gap:3px}
+  .slbl{font-size:9px}
+}
+
+/* Util */
+.hidden{display:none!important}
+.flex-grow{flex:1}
 </style>
 </head>
 <body>
 
 <header>
-  <span class="logo">✦ RX Kolaj Stüdyo</span>
+  <span class="logo">✦ RX Online Kolaj Stüdyo</span>
+  <button class="menu-toggle" id="menuToggle" title="Menüyü aç">☰</button>
   <div class="hdr">
     <select class="sz" id="cvsz">
-      <option value="800x800">Kare 800×800</option>
-      <option value="1200x800">Yatay 1200×800</option>
-      <option value="800x1200">Dikey 800×1200</option>
-      <option value="1920x1080" selected>Full HD 1920×1080</option>
-      <option value="1080x1920">Story 1080×1920</option>
+      <option value="800x800">800×800</option>
+      <option value="1200x800">1200×800</option>
+      <option value="800x1200">800×1200</option>
+      <option value="1920x1080" selected>1920×1080</option>
+      <option value="1080x1920">1080×1920</option>
     </select>
-    <button class="btn btn-ghost" onclick="clearAll()">🗑 Temizle</button>
-    <button class="btn btn-accent" onclick="exportPNG()">⬇ PNG İndir</button>
+    <button class="btn btn-ghost" id="undoBtn" title="Geri Al (Ctrl+Z)">↶</button>
+    <button class="btn btn-ghost" id="redoBtn" title="İleri Al (Ctrl+Y)">↷</button>
+    <button class="btn btn-ghost" id="resetBtn" title="Sıfırla">↻</button>
+    <button class="btn btn-ghost" id="saveBtn" title="Kaydet">💾</button>
+    <button class="btn btn-ghost" id="loadBtn" title="Yükle">📂</button>
+    <button class="btn btn-accent" id="exportBtn" title="PNG İndir">⬇</button>
   </div>
 </header>
 
 <div class="app">
 
-  <!-- LEFT -->
-  <div class="pl">
+  <!-- LEFT PANEL -->
+  <div class="pl" id="pl">
+    <!-- DÜZEN SEÇIMI -->
     <div class="ps">
       <div class="plb">Düzen</div>
       <div class="layouts" id="layouts"></div>
     </div>
+
+    <!-- ARKA PLAN -->
     <div class="ps">
       <div class="plb">Arka Plan</div>
       <div class="bgc" id="bgc"></div>
       <br>
       <div class="srow">
-        <div class="slbl"><span>Arka Plan Opaklığı</span><span id="bgopv">100%</span></div>
+        <div class="slbl"><span>Opaklık</span><span id="bgopv">100%</span></div>
         <input type="range" id="bgops" min="0" max="100" value="100">
       </div>
     </div>
+
+    <!-- AYARLAR -->
     <div class="ps">
+      <div class="plb">Ayarlar</div>
       <div class="srow">
-        <div class="slbl"><span>Dış Boşluk</span><span style="display:flex;align-items:center;gap:5px"><span id="padv">0px</span><button id="padReset" onclick="resetOuterPad()" title="Sıfırla" style="background:none;border:1px solid var(--border);color:var(--muted);border-radius:4px;padding:1px 5px;cursor:pointer;font-size:9px;line-height:1.4;font-family:'DM Sans',sans-serif">✕</button></span></div>
+        <div class="slbl"><span>Dış Boşluk</span><span id="padv">0px</span></div>
         <input type="range" id="pads" min="0" max="80" value="0">
       </div>
       <br>
@@ -157,11 +300,13 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       </div>
       <br>
       <div class="srow">
-        <div class="slbl"><span>İç Kenar Yuvarlaklık</span><span id="iradv">0px</span></div>
+        <div class="slbl"><span>Kenar Yuvarlaklığı</span><span id="iradv">0px</span></div>
         <input type="range" id="irads" min="0" max="60" value="0">
       </div>
     </div>
-    <div class="plb" style="padding:10px 13px 4px;font-size:10px;font-weight:600;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted);flex-shrink:0">Fotoğraflarım</div>
+
+    <!-- FOTOĞRAFLAR -->
+    <div class="plb" style="padding:8px;flex-shrink:0">Fotoğraflarım</div>
     <div class="lib"><div class="tgrid" id="tgrid"></div></div>
   </div>
 
@@ -176,19 +321,20 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       <span id="zvl">100%</span>
       <button onclick="zbtn(0.12)" title="Yakınlaştır">+</button>
       <span class="zsep">|</span>
-      <button onclick="resetVP()" style="font-size:10px">⌖ Sığdır</button>
-      <span class="zsep">|</span>
-      <span class="zkey">Tekerlek=Zoom · Sağ tuş/Orta=Kaydır · Space+Sürükle=Kaydır</span>
+      <button onclick="resetVP()" title="Sığdır">⌖</button>
+      <span class="zkey">W=Zoom · Sağ/Orta=Kaydır · Space+Sürükle=Kaydır</span>
     </div>
   </div>
 
-  <!-- RIGHT -->
-  <div class="pr">
+  <!-- RIGHT PANEL -->
+  <div class="pr" id="pr">
     <div class="ci" id="ci"><h4>Seçili Hücre</h4><p>Bir hücreye tıkla</p></div>
+    
     <div class="ps">
       <div class="plb">Filtreler</div>
       <div class="fgrid" id="fgrid"></div>
     </div>
+    
     <div class="ps">
       <div class="plb">Renk Ayarları</div>
       <div class="srow">
@@ -206,18 +352,19 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
         <input type="range" id="sts" min="-100" max="100" value="0">
       </div>
     </div>
+    
     <div class="ps">
-      <div class="plb">Döndür / Çevir</div>
+      <div class="plb">Döndür/Çevir</div>
       <div class="tbtns">
         <button class="btn btn-ghost" onclick="rotCell(-90)" title="Sol 90°">↺</button>
-        <button class="btn btn-ghost" onclick="rotCell(90)"  title="Sağ 90°">↻</button>
+        <button class="btn btn-ghost" onclick="rotCell(90)" title="Sağ 90°">↻</button>
         <button class="btn btn-ghost" onclick="flipCell('h')" title="Yatay">⇔</button>
         <button class="btn btn-ghost" onclick="flipCell('v')" title="Dikey">⇕</button>
       </div>
     </div>
+    
     <div class="ps">
-      <div class="plb">Hücre İçi Konum</div>
-      <p style="font-size:9px;color:var(--muted);margin-bottom:8px;line-height:1.5">Seçili hücrede fareyi sürükle veya kaydırıcıları kullan</p>
+      <div class="plb">Hücre Konum</div>
       <div class="srow">
         <div class="slbl"><span>Zoom</span><span id="czv">1.0×</span></div>
         <input type="range" id="czs" min="100" max="300" value="100">
@@ -233,36 +380,108 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
         <input type="range" id="oys" min="-500" max="500" value="0">
       </div>
     </div>
+    
     <div class="ps">
-      <button class="btn btn-danger" style="width:100%;justify-content:center" onclick="clearCell()">✕ Hücreyi Temizle</button>
+      <button class="btn btn-danger" style="width:100%;justify-content:center" onclick="clearCell()">✕ Temizle</button>
     </div>
   </div>
 </div>
 
-<input type="file" id="fi" accept="image/*" multiple style="display:none">
+<!-- FILE INPUT -->
+<input type="file" id="fi" multiple accept="image/*" style="display:none">
+
+<!-- COLOR PICKER MODAL -->
 <div class="mo" id="cmod">
   <div class="md">
     <h3>Özel Renk Seç</h3>
-    <input type="color" id="cclr" value="#ffffff">
+    <input type="color" id="cclr" value="#0d0d0d">
     <div class="ma">
       <button class="btn btn-ghost" onclick="document.getElementById('cmod').classList.remove('open')">İptal</button>
-      <button class="btn btn-accent" onclick="applyCM()">Uygula</button>
+      <button class="btn btn-accent" onclick="applyCM()">Onayla</button>
     </div>
   </div>
 </div>
+
+<!-- SAVE/LOAD MODAL -->
+<div class="mo" id="savemod">
+  <div class="md">
+    <h3>Tasarımı Kaydet</h3>
+    <input type="text" id="projname" placeholder="Proje adı..." style="width:100%;padding:8px;border:1px solid var(--border);border-radius:6px;background:var(--surface2);color:var(--text);margin-bottom:12px;font-family:'DM Sans',sans-serif">
+    <div class="ma">
+      <button class="btn btn-ghost" onclick="document.getElementById('savemod').classList.remove('open')">İptal</button>
+      <button class="btn btn-accent" onclick="saveProject()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- THEME PICKER MODAL -->
+<div class="mo" id="thememod">
+  <div class="md">
+    <h3>Tema Seç</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+      <button class="btn btn-ghost" onclick="setTheme('dark')" style="padding:10px">🌙 Koyu</button>
+      <button class="btn btn-ghost" onclick="setTheme('light')" style="padding:10px">☀️ Açık</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
 <div id="toast">✓</div>
 
 <script>
 // ══════════════════════════════════════════════════════
-//  STATE
+//  STATE & UNDO/REDO
 // ══════════════════════════════════════════════════════
 const S = {
   images:[], cells:[],
   layoutId:0, bgColor:'#0d0d0d',
   gap:5, pad:0, iRadius:0,
   sel:null, W:1920, H:1080,
-  bgOpacity:100
+  bgOpacity:100, theme:'dark'
 };
+
+// Undo/Redo sistemi
+class History {
+  constructor() {
+    this.past = [];
+    this.future = [];
+    this.maxSteps = 20;
+  }
+  
+  push() {
+    this.past.push(JSON.stringify({S, layout: JSON.stringify(LAYOUTS[S.layoutId].areas)}));
+    if (this.past.length > this.maxSteps) this.past.shift();
+    this.future = [];
+    updateUndoRedoBtn();
+  }
+  
+  undo() {
+    if (this.past.length === 0) return;
+    this.future.push(JSON.stringify({S, layout: JSON.stringify(LAYOUTS[S.layoutId].areas)}));
+    const state = JSON.parse(this.past.pop());
+    Object.assign(S, state.S);
+    LAYOUTS[S.layoutId].areas = JSON.parse(state.layout);
+    syncCells(); updateRP(); render();
+    updateUndoRedoBtn();
+  }
+  
+  redo() {
+    if (this.future.length === 0) return;
+    this.past.push(JSON.stringify({S, layout: JSON.stringify(LAYOUTS[S.layoutId].areas)}));
+    const state = JSON.parse(this.future.pop());
+    Object.assign(S, state.S);
+    LAYOUTS[S.layoutId].areas = JSON.parse(state.layout);
+    syncCells(); updateRP(); render();
+    updateUndoRedoBtn();
+  }
+}
+
+const history = new History();
+
+function updateUndoRedoBtn() {
+  document.getElementById('undoBtn').disabled = history.past.length === 0;
+  document.getElementById('redoBtn').disabled = history.future.length === 0;
+}
 
 // ══════════════════════════════════════════════════════
 //  ELEMENTS
@@ -271,17 +490,16 @@ const ca    = document.getElementById('ca');
 const stage = document.getElementById('stage');
 const cv    = document.getElementById('cv');
 const ctx   = cv.getContext('2d');
+const pl    = document.getElementById('pl');
+const pr    = document.getElementById('pr');
 
 // ══════════════════════════════════════════════════════
 //  VIEWPORT  (pan + zoom)
 // ══════════════════════════════════════════════════════
 const vp = { s:1, x:0, y:0 };
 
-// Pan state
-let panning   = false;
-let panMoved  = false;   // true once pointer moved > threshold during pan
-let panStartX = 0, panStartY = 0;
-let vpStartX  = 0, vpStartY  = 0;
+let panning = false, panMoved = false, panStartX = 0, panStartY = 0;
+let vpStartX = 0, vpStartY = 0, spDown = false;
 
 function applyVP() {
   stage.style.transform = `translate(${vp.x}px,${vp.y}px) scale(${vp.s})`;
@@ -299,7 +517,6 @@ function fitVP() {
 
 function resetVP() { fitVP(); }
 
-// zoom around a screen point (px, py)
 function zoomAt(px, py, delta) {
   const ns = Math.max(0.04, Math.min(8, vp.s + delta));
   const r  = ns / vp.s;
@@ -313,16 +530,14 @@ function zbtn(d) {
   zoomAt(ca.clientWidth/2, ca.clientHeight/2, d);
 }
 
-// ── WHEEL → zoom seçili hücreye ──────────────────────────
+// ── WHEEL → zoom seçili hücreye ──────────────────────
 ca.addEventListener('wheel', e => {
   e.preventDefault();
   if (S.sel === null) {
-    // Seçili hücre yoksa canvas zoom
     const rect = ca.getBoundingClientRect();
     const d = e.deltaY < 0 ? 0.1 : -0.1;
     zoomAt(e.clientX - rect.left, e.clientY - rect.top, d);
   } else {
-    // Seçili hücreyi zoom yap
     const delta = e.deltaY < 0 ? 0.05 : -0.05;
     const newZoom = Math.max(0.5, Math.min(5, S.cells[S.sel].cz + delta));
     S.cells[S.sel].cz = newZoom;
@@ -334,10 +549,10 @@ ca.addEventListener('wheel', e => {
 
 // ── PAN helpers ───────────────────────────────────────
 function startPan(cx, cy) {
-  panning   = true;
-  panMoved  = false;
+  panning = true;
+  panMoved = false;
   panStartX = cx; panStartY = cy;
-  vpStartX  = vp.x; vpStartY  = vp.y;
+  vpStartX = vp.x; vpStartY = vp.y;
   ca.classList.add('grabbing');
   ca.classList.remove('grab');
 }
@@ -358,36 +573,33 @@ function endPan() {
 
 // ── MOUSE events on the canvas area ───────────────────
 ca.addEventListener('mousedown', e => {
-  // Middle button OR Right button OR Alt+Left → pan
   if (e.button === 1 || e.button === 2 || (e.button === 0 && e.altKey)) {
-    e.preventDefault();
     startPan(e.clientX, e.clientY);
-    return;
-  }
-  // Space+Left on background (not on cv) → pan
-  if (e.button === 0 && spDown && e.target !== cv) {
     e.preventDefault();
-    startPan(e.clientX, e.clientY);
   }
 });
 
-window.addEventListener('mousemove', e => {
-  if (!panning) return;
-  doPan(e.clientX, e.clientY);
+ca.addEventListener('mousemove', e => {
+  if (panning) {
+    doPan(e.clientX, e.clientY);
+    e.preventDefault();
+  }
 });
 
-// Prevent right-click context menu on canvas area
-ca.addEventListener('contextmenu', e => e.preventDefault());
+ca.addEventListener('mouseup', e => {
+  if (panning) endPan();
+});
 
-// ── SPACE key ─────────────────────────────────────────
-let spDown = false;
 window.addEventListener('keydown', e => {
-  if (e.code === 'Space' && !e.repeat) {
+  if (e.code === 'Space') {
     spDown = true;
     ca.classList.add('grab');
-    e.preventDefault();
   }
+  if (e.ctrlKey && e.code === 'KeyZ') { e.preventDefault(); history.undo(); }
+  if ((e.ctrlKey && e.code === 'KeyY') || (e.ctrlKey && e.shiftKey && e.code === 'KeyZ')) { e.preventDefault(); history.redo(); }
+  if (e.key === 'Delete' && S.sel !== null) { e.preventDefault(); clearCell(); }
 });
+
 window.addEventListener('keyup', e => {
   if (e.code === 'Space') {
     spDown = false;
@@ -395,22 +607,18 @@ window.addEventListener('keyup', e => {
   }
 });
 
-// Space+drag on the canvas element itself → pan
-// (imgDrag handled separately below after CELL IMAGE DRAG section)
-
 // ══════════════════════════════════════════════════════
 //  CLICK ON CANVAS → select cell
 // ══════════════════════════════════════════════════════
 cv.addEventListener('click', e => {
-  // ignore if was panning or image-dragging
   if (panMoved || e.altKey || spDown) return;
   if (imgDrag.moved) { imgDrag.moved = false; return; }
 
-  const rect  = cv.getBoundingClientRect();
+  const rect = cv.getBoundingClientRect();
   const scaleX = S.W / rect.width;
   const scaleY = S.H / rect.height;
   const mx = (e.clientX - rect.left) * scaleX;
-  const my = (e.clientY - rect.top)  * scaleY;
+  const my = (e.clientY - rect.top) * scaleY;
 
   let hit = null;
   LAYOUTS[S.layoutId].areas.forEach((a, i) => {
@@ -419,7 +627,6 @@ cv.addEventListener('click', e => {
   
   if (hit !== null) {
     S.sel = hit;
-    // Boş hücreye tıklandıysa dosya seçme aç
     if (S.cells[hit].imgId === null) {
       document.getElementById('fi').click();
     }
@@ -441,7 +648,6 @@ const LAYOUTS = [
   { name:'3R', areas:[[0,0,.6,.5],[0,.5,.6,1],[.6,0,1,1]] },
   { name:'4',  areas:[[0,0,.5,.5],[.5,0,1,.5],[0,.5,.5,1],[.5,.5,1,1]] },
   { name:'6',  areas:[[0,0,.33,.5],[.33,0,.67,.5],[.67,0,1,.5],[0,.5,.33,1],[.33,.5,.67,1],[.67,.5,1,1]] },
-  // Görsel arka plan düzenleri
   { name:'BG+1', areas:[[0.1,0.1,0.9,0.9]], bgPattern:'gradient1' },
   { name:'BG+2', areas:[[0,0,1,.6],[0,.6,1,1]], bgPattern:'gradient2' },
   { name:'BG+3', areas:[[0,0,.5,1],[.5,0,1,.5],[.5,.5,1,1]], bgPattern:'gradient3' },
@@ -465,7 +671,7 @@ function buildLayouts() {
     b.onclick = () => {
       S.layoutId = i;
       document.querySelectorAll('.lbtn').forEach((x,j) => x.classList.toggle('active', j===i));
-      syncCells(); render();
+      syncCells(); history.push(); render();
     };
     c.appendChild(b);
   });
@@ -495,7 +701,7 @@ function buildFilters() {
       if (S.sel === null) return;
       S.cells[S.sel].fi = i;
       document.querySelectorAll('.fbtn').forEach((x,j) => x.classList.toggle('active', j===i));
-      render();
+      history.push(); render();
     };
     g.appendChild(b);
   });
@@ -517,7 +723,7 @@ function buildBgColors() {
       if (col === '__custom__') { document.getElementById('cmod').classList.add('open'); return; }
       S.bgColor = col;
       document.querySelectorAll('.cdot').forEach(x => x.classList.remove('active'));
-      d.classList.add('active'); render();
+      d.classList.add('active'); history.push(); render();
     };
     c.appendChild(d);
   });
@@ -528,7 +734,7 @@ function applyCM() {
   document.querySelectorAll('.cdot').forEach(x => x.classList.remove('active'));
   document.querySelector('.cdot.custom').classList.add('active');
   document.getElementById('cmod').classList.remove('open');
-  render();
+  history.push(); render();
 }
 
 // ══════════════════════════════════════════════════════
@@ -600,7 +806,6 @@ function render() {
   const W = S.W, H = S.H;
   ctx.clearRect(0, 0, W, H);
   
-  // Arka plan çiz
   const layout = LAYOUTS[S.layoutId];
   if (layout.bgPattern) {
     ctx.fillStyle = drawGradient(layout.bgPattern);
@@ -622,7 +827,6 @@ function render() {
     if (w <= 0 || h <= 0) return;
 
     ctx.save();
-    // İç kenar yuvarlaklığını uygula (görsel için clip)
     rrPath(x, y, w, h, S.iRadius);
     ctx.clip();
 
@@ -630,7 +834,6 @@ function render() {
       const io = S.images.find(im => im.id === cell.imgId);
       if (io) drawImg(io.img, x, y, w, h, cell);
     } else {
-      // empty cell
       ctx.fillStyle = i===S.sel ? 'rgba(232,197,71,.06)' : 'rgba(255,255,255,.02)';
       ctx.fillRect(x, y, w, h);
       ctx.strokeStyle = i===S.sel ? 'rgba(232,197,71,.45)' : 'rgba(255,255,255,.07)';
@@ -638,31 +841,26 @@ function render() {
       ctx.strokeRect(x+1, y+1, w-2, h-2);
       ctx.setLineDash([]);
       
-      // Resim simgesi
       ctx.fillStyle = 'rgba(232,197,71,.35)';
       const iconSize = Math.max(20, Math.min(60, w * 0.15));
       const iconX = x + w/2 - iconSize/2;
       const iconY = y + h/2 - iconSize - 20;
       
-      // Resim simgesi (frame + dağ)
       ctx.strokeStyle = 'rgba(232,197,71,.35)';
       ctx.lineWidth = 2;
       ctx.strokeRect(iconX, iconY, iconSize, iconSize);
       
-      // Dağ simgesi
       ctx.beginPath();
       ctx.moveTo(iconX + iconSize * 0.2, iconY + iconSize * 0.7);
       ctx.lineTo(iconX + iconSize * 0.5, iconY + iconSize * 0.3);
       ctx.lineTo(iconX + iconSize * 0.8, iconY + iconSize * 0.6);
       ctx.stroke();
       
-      // Güneş (daire)
       ctx.fillStyle = 'rgba(232,197,71,.35)';
       ctx.beginPath();
       ctx.arc(iconX + iconSize * 0.75, iconY + iconSize * 0.25, iconSize * 0.12, 0, Math.PI * 2);
       ctx.fill();
       
-      // Metin
       ctx.fillStyle = 'rgba(255,255,255,.18)';
       const fs = Math.max(14, Math.min(28, w * 0.022));
       ctx.font = `${fs}px DM Sans`;
@@ -710,7 +908,7 @@ function rrPath(x, y, w, h, r) {
 }
 
 // ══════════════════════════════════════════════════════
-//  CELL IMAGE DRAG (in-cell positioning with mouse)
+//  IMAGE DRAG
 // ══════════════════════════════════════════════════════
 let imgDrag = { active:false, moved:false, startX:0, startY:0, startOx:0, startOy:0 };
 
@@ -723,7 +921,6 @@ function getCellAt(mx, my) {
 }
 
 cv.addEventListener('mousedown', e => {
-  // Space+drag → pan
   if (e.button === 0 && spDown) {
     e.preventDefault();
     e.stopPropagation();
@@ -735,10 +932,9 @@ cv.addEventListener('mousedown', e => {
   const scaleX = S.W / rect.width;
   const scaleY = S.H / rect.height;
   const mx = (e.clientX - rect.left) * scaleX;
-  const my = (e.clientY - rect.top)  * scaleY;
+  const my = (e.clientY - rect.top) * scaleY;
   const hit = getCellAt(mx, my);
   if (hit !== null && hit === S.sel && S.cells[hit].imgId !== null) {
-    // Start image drag on already-selected cell with image
     imgDrag.active = true;
     imgDrag.moved = false;
     imgDrag.startX = e.clientX;
@@ -762,7 +958,6 @@ window.addEventListener('mousemove', e => {
   if (Math.abs(e.clientX - imgDrag.startX) > 2 || Math.abs(e.clientY - imgDrag.startY) > 2) imgDrag.moved = true;
   S.cells[S.sel].ox = imgDrag.startOx + dx;
   S.cells[S.sel].oy = imgDrag.startOy + dy;
-  // Update sliders
   const oxs = document.getElementById('oxs');
   const oys = document.getElementById('oys');
   const ox = Math.round(S.cells[S.sel].ox);
@@ -778,10 +973,11 @@ window.addEventListener('mouseup', e => {
   if (imgDrag.active) {
     imgDrag.active = false;
     cv.style.cursor = '';
+    if (imgDrag.moved) history.push();
   }
   if (panning) endPan();
 });
-// Cursor hint: show grab when hovering over selected cell with image
+
 cv.addEventListener('mousemove', e => {
   if (imgDrag.active || spDown || panning) return;
   const rect = cv.getBoundingClientRect();
@@ -795,7 +991,6 @@ cv.addEventListener('mousemove', e => {
   }
 });
 
-
 // ══════════════════════════════════════════════════════
 //  DIVIDER / SINIRLARI SÜRÜKLEME
 // ══════════════════════════════════════════════════════
@@ -806,26 +1001,22 @@ function getDividers() {
   const dividers = [];
   if (!layout.areas) return dividers;
   
-  // Dikey sınırları bul
   const xLines = new Set();
   layout.areas.forEach(a => {
     xLines.add(a[0]); xLines.add(a[2]);
   });
   
-  // Yatay sınırları bul
   const yLines = new Set();
   layout.areas.forEach(a => {
     yLines.add(a[1]); yLines.add(a[3]);
   });
   
-  // Dikey sınırları ekle
   xLines.forEach(x => {
     if (x > 0 && x < 1) {
       dividers.push({ type: 'v', pos: x, start: Math.min(...layout.areas.map(a => a[1])), end: Math.max(...layout.areas.map(a => a[3])) });
     }
   });
   
-  // Yatay sınırları ekle
   yLines.forEach(y => {
     if (y > 0 && y < 1) {
       dividers.push({ type: 'h', pos: y, start: Math.min(...layout.areas.map(a => a[0])), end: Math.max(...layout.areas.map(a => a[2])) });
@@ -847,12 +1038,10 @@ cv.addEventListener('mousemove', e => {
       const layout = LAYOUTS[S.layoutId];
       
       if (div.type === 'v') {
-        // Dikey sınır sürükleme
         const delta = (e.clientX - S_dividers.startX) * scaleX / S.W;
         const newPos = Math.max(0.05, Math.min(0.95, S_dividers.dividerPos + delta));
         const diff = newPos - div.pos;
         
-        // Sınırın solundaki hücreleri genişlet/daralt
         layout.areas.forEach(a => {
           if (Math.abs(a[2] - div.pos) < 0.01) {
             a[2] = Math.max(a[0] + 0.05, Math.min(0.95, a[2] + diff));
@@ -863,12 +1052,10 @@ cv.addEventListener('mousemove', e => {
         });
         render();
       } else if (div.type === 'h') {
-        // Yatay sınır sürükleme
         const delta = (e.clientY - S_dividers.startY) * scaleY / S.H;
         const newPos = Math.max(0.05, Math.min(0.95, S_dividers.dividerPos + delta));
         const diff = newPos - div.pos;
         
-        // Sınırın üstündeki hücreleri genişlet/daralt
         layout.areas.forEach(a => {
           if (Math.abs(a[3] - div.pos) < 0.01) {
             a[3] = Math.max(a[1] + 0.05, Math.min(0.95, a[3] + diff));
@@ -923,16 +1110,22 @@ window.addEventListener('mouseup', e => {
     S_dividers.dividing = false;
     S_dividers.divIndex = -1;
     cv.style.cursor = '';
+    history.push();
   }
 });
+
+// ══════════════════════════════════════════════════════
+//  DROP & FILE LOADING
+// ══════════════════════════════════════════════════════
+cv.addEventListener('dragover', e => { e.preventDefault(); ca.classList.add('dov'); });
 cv.addEventListener('dragleave', () => ca.classList.remove('dov'));
 cv.addEventListener('drop', e => {
   e.preventDefault(); ca.classList.remove('dov');
   const imgId = e.dataTransfer.getData('imgId');
   if (imgId) {
-    const rect  = cv.getBoundingClientRect();
+    const rect = cv.getBoundingClientRect();
     const mx = (e.clientX - rect.left) * (S.W / rect.width);
-    const my = (e.clientY - rect.top)  * (S.H / rect.height);
+    const my = (e.clientY - rect.top) * (S.H / rect.height);
     let hit = null;
     LAYOUTS[S.layoutId].areas.forEach((a, i) => {
       if (mx>=a[0]*S.W && mx<=a[2]*S.W && my>=a[1]*S.H && my<=a[3]*S.H) hit = i;
@@ -940,7 +1133,7 @@ cv.addEventListener('drop', e => {
     if (hit !== null) {
       S.cells[hit].imgId = Number(imgId);
       resetCT(hit); S.sel = hit;
-      updateRP(); render();
+      history.push(); updateRP(); render();
     }
     return;
   }
@@ -956,9 +1149,6 @@ ca.addEventListener('drop', e => {
   if (files.length) loadFiles(files);
 });
 
-// ══════════════════════════════════════════════════════
-//  FILE LOADING
-// ══════════════════════════════════════════════════════
 let imgCnt = 0;
 function loadFiles(files) {
   [...files].forEach(f => {
@@ -970,7 +1160,7 @@ function loadFiles(files) {
         S.images.push({ id, img, name: f.name });
         const ei = S.cells.findIndex(c => c.imgId === null);
         if (ei !== -1) { S.cells[ei].imgId = id; resetCT(ei); }
-        refreshThumbs(); render();
+        refreshThumbs(); history.push(); render();
       };
       img.src = ev.target.result;
     };
@@ -994,10 +1184,10 @@ function refreshThumbs() {
     d.addEventListener('click', () => {
       if (S.sel !== null) {
         S.cells[S.sel].imgId = im.id; resetCT(S.sel);
-        render(); updateRP();
+        history.push(); render(); updateRP();
       } else {
         const ei = S.cells.findIndex(c => c.imgId === null);
-        if (ei !== -1) { S.cells[ei].imgId = im.id; resetCT(ei); render(); }
+        if (ei !== -1) { S.cells[ei].imgId = im.id; resetCT(ei); history.push(); render(); }
       }
     });
     const img = document.createElement('img'); img.src = im.img.src;
@@ -1007,13 +1197,13 @@ function refreshThumbs() {
       ev.stopPropagation();
       S.images = S.images.filter(x => x.id !== im.id);
       S.cells.forEach(c => { if (c.imgId === im.id) c.imgId = null; });
-      refreshThumbs(); render();
+      refreshThumbs(); history.push(); render();
     };
     d.appendChild(img); d.appendChild(del); g.appendChild(d);
   });
   const ab = document.createElement('button');
   ab.className = 'addbtn';
-  ab.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Ekle</span>';
+  ab.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Ekle</span>';
   ab.onclick = () => document.getElementById('fi').click();
   g.appendChild(ab);
 }
@@ -1027,7 +1217,7 @@ function updateRP() {
     ci.innerHTML = '<h4>Seçili Hücre</h4><p>Bir hücreye tıkla</p>';
     return;
   }
-  const c  = S.cells[S.sel];
+  const c = S.cells[S.sel];
   const nm = c.imgId ? (S.images.find(im => im.id===c.imgId)||{name:'?'}).name : 'Boş';
   ci.innerHTML = `<h4>Hücre ${S.sel+1}</h4><p title="${nm}">${nm}</p>`;
   document.querySelectorAll('.fbtn').forEach((b,i) => b.classList.toggle('active', i===c.fi));
@@ -1044,27 +1234,23 @@ function sv(sid, vid, val, fmt=v=>v) {
   document.getElementById(vid).textContent = fmt(val);
 }
 
-// global / gap / radius sliders
+// SLIDERS
 document.getElementById('pads').addEventListener('input', function() {
-  S.pad = +this.value; document.getElementById('padv').textContent = this.value+'px'; render();
+  S.pad = +this.value; document.getElementById('padv').textContent = this.value+'px'; history.push(); render();
 });
-function resetOuterPad() {
-  S.pad = 0;
-  document.getElementById('pads').value = 0;
-  document.getElementById('padv').textContent = '0px';
-  render();
-}
+
 document.getElementById('gaps').addEventListener('input', function() {
   S.gap = +this.value; document.getElementById('gapv').textContent = this.value+'px'; render();
 });
+
 document.getElementById('irads').addEventListener('input', function() {
   S.iRadius = +this.value; document.getElementById('iradv').textContent = this.value+'px'; render();
 });
+
 document.getElementById('bgops').addEventListener('input', function() {
   S.bgOpacity = +this.value; document.getElementById('bgopv').textContent = this.value+'%'; render();
 });
 
-// cell color sliders
 [['brs','brv','br'],['cns','cnv','cn'],['sts','stv','st']].forEach(([sid,vid,key]) => {
   document.getElementById(sid).addEventListener('input', function() {
     document.getElementById(vid).textContent = this.value;
@@ -1078,10 +1264,12 @@ document.getElementById('czs').addEventListener('input', function() {
   document.getElementById('czv').textContent = v.toFixed(1)+'×';
   if (S.sel === null) return; S.cells[S.sel].cz = v; render();
 });
+
 document.getElementById('oxs').addEventListener('input', function() {
   document.getElementById('oxv').textContent = this.value;
   if (S.sel === null) return; S.cells[S.sel].ox = +this.value; render();
 });
+
 document.getElementById('oys').addEventListener('input', function() {
   document.getElementById('oyv').textContent = this.value;
   if (S.sel === null) return; S.cells[S.sel].oy = +this.value; render();
@@ -1090,10 +1278,47 @@ document.getElementById('oys').addEventListener('input', function() {
 // ══════════════════════════════════════════════════════
 //  TRANSFORMS
 // ══════════════════════════════════════════════════════
-function rotCell(d)   { if(S.sel===null){toast('Önce bir hücre seç');return;} S.cells[S.sel].rot=(S.cells[S.sel].rot+d)%360; render(); }
-function flipCell(dir){ if(S.sel===null){toast('Önce bir hücre seç');return;} if(dir==='h') S.cells[S.sel].fh=!S.cells[S.sel].fh; else S.cells[S.sel].fv=!S.cells[S.sel].fv; render(); }
-function clearCell()  { if(S.sel===null){toast('Önce bir hücre seç');return;} S.cells[S.sel].imgId=null; resetCT(S.sel); updateRP(); render(); }
-function clearAll()   { S.cells.forEach((_,i)=>{S.cells[i].imgId=null;resetCT(i);}); render(); toast('Kolaj temizlendi'); }
+function rotCell(d) {
+  if(S.sel===null){toast('Önce bir hücre seç');return;}
+  S.cells[S.sel].rot=(S.cells[S.sel].rot+d)%360; history.push(); render();
+}
+
+function flipCell(dir) {
+  if(S.sel===null){toast('Önce bir hücre seç');return;}
+  if(dir==='h') S.cells[S.sel].fh=!S.cells[S.sel].fh;
+  else S.cells[S.sel].fv=!S.cells[S.sel].fv;
+  history.push(); render();
+}
+
+function clearCell() {
+  if(S.sel===null){toast('Önce bir hücre seç');return;}
+  S.cells[S.sel].imgId=null; resetCT(S.sel); history.push(); updateRP(); render();
+}
+
+// ══════════════════════════════════════════════════════
+//  SAVE / LOAD
+// ══════════════════════════════════════════════════════
+function saveProject() {
+  const name = document.getElementById('projname').value || 'Kolaj_' + new Date().getTime();
+  const data = {
+    name,
+    timestamp: new Date().toISOString(),
+    S: JSON.parse(JSON.stringify(S)),
+    layout: JSON.stringify(LAYOUTS[S.layoutId].areas)
+  };
+  localStorage.setItem('proj_' + name, JSON.stringify(data));
+  document.getElementById('savemod').classList.remove('open');
+  toast('Proje kaydedildi: ' + name);
+}
+
+function loadProject(name) {
+  const data = JSON.parse(localStorage.getItem('proj_' + name));
+  if (!data) return toast('Proje yüklenemedi');
+  Object.assign(S, data.S);
+  LAYOUTS[S.layoutId].areas = JSON.parse(data.layout);
+  syncCells(); buildLayouts(); buildBgColors();
+  history.push(); updateRP(); render(); toast('Proje yüklendi');
+}
 
 // ══════════════════════════════════════════════════════
 //  EXPORT
@@ -1102,7 +1327,8 @@ function exportPNG() {
   const a = document.createElement('a');
   a.download = 'kolaj.png';
   a.href = cv.toDataURL('image/png');
-  a.click(); toast('PNG indirildi ✓');
+  a.click();
+  toast('PNG indirildi ✓');
 }
 
 // ══════════════════════════════════════════════════════
@@ -1116,7 +1342,7 @@ function initCanvas() {
   syncCells(); fitVP(); render();
 }
 
-document.getElementById('cvsz').addEventListener('change', initCanvas);
+document.getElementById('cvsz').addEventListener('change', () => { initCanvas(); history.push(); });
 window.addEventListener('resize', fitVP);
 
 // ══════════════════════════════════════════════════════
@@ -1130,6 +1356,43 @@ function toast(msg) {
 }
 
 // ══════════════════════════════════════════════════════
+//  MOBILE MENU
+// ══════════════════════════════════════════════════════
+document.getElementById('menuToggle').addEventListener('click', () => {
+  pl.classList.toggle('open');
+  if (window.innerWidth <= 768) pr.classList.remove('open');
+});
+
+// Close panels when clicking outside
+document.addEventListener('click', e => {
+  if (!pl.contains(e.target) && !document.getElementById('menuToggle').contains(e.target)) {
+    pl.classList.remove('open');
+  }
+});
+
+// ══════════════════════════════════════════════════════
+//  HEADER BUTTONS
+// ══════════════════════════════════════════════════════
+document.getElementById('undoBtn').addEventListener('click', () => history.undo());
+document.getElementById('redoBtn').addEventListener('click', () => history.redo());
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if(confirm('Tüm tasarımı sıfırlamak istediğinize emin misiniz?')) {
+    location.reload();
+  }
+});
+document.getElementById('saveBtn').addEventListener('click', () => document.getElementById('savemod').classList.add('open'));
+document.getElementById('loadBtn').addEventListener('click', () => {
+  const projects = Object.keys(localStorage).filter(k => k.startsWith('proj_')).map(k => k.replace('proj_', ''));
+  if (projects.length === 0) {
+    toast('Kaydedilmiş proje yok');
+    return;
+  }
+  const name = prompt('Proje adı:', projects[0]);
+  if (name) loadProject(name);
+});
+document.getElementById('exportBtn').addEventListener('click', exportPNG);
+
+// ══════════════════════════════════════════════════════
 //  BOOT
 // ══════════════════════════════════════════════════════
 buildLayouts();
@@ -1137,6 +1400,7 @@ buildBgColors();
 buildFilters();
 refreshThumbs();
 initCanvas();
+history.push();
 </script>
 </body>
 </html>
