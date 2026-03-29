@@ -272,6 +272,23 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   .slbl{font-size:10px}
 }
 
+/* export dropdown */
+.export-wrap{position:relative;display:flex;gap:0}
+.export-wrap .btn-accent:first-child{border-radius:7px 0 0 7px}
+.export-arrow{border-radius:0 7px 7px 0!important;padding:6px 7px!important;border-left:1px solid rgba(0,0,0,.2)!important;font-size:10px}
+.export-menu{
+  display:none;position:absolute;top:calc(100% + 5px);right:0;
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  overflow:hidden;min-width:170px;z-index:300;box-shadow:0 8px 24px rgba(0,0,0,.4);
+}
+.export-menu.open{display:block}
+.export-menu button{
+  display:block;width:100%;text-align:left;padding:9px 13px;font-size:11px;
+  background:none;border:none;color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:background .13s;
+}
+.export-menu button:hover{background:var(--surface2);color:var(--accent)}
+
 /* Util */
 .hidden{display:none!important}
 .flex-grow{flex:1}
@@ -305,10 +322,17 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     <button class="btn btn-ghost" id="loadBtn" title="Yükle">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
     </button>
-    <button class="btn btn-accent" id="exportBtn" title="PNG olarak İndir">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>İndir</span>
-    </button>
+    <div class="export-wrap" id="exportWrap">
+      <button class="btn btn-accent" id="exportBtn" title="JPG olarak İndir" onclick="exportJPG()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>JPG</span>
+      </button>
+      <button class="btn btn-accent export-arrow" id="exportArrow" title="Format Seç">▾</button>
+      <div class="export-menu" id="exportMenu">
+        <button onclick="exportJPG();closeExportMenu()">⬇ JPG olarak İndir</button>
+        <button onclick="exportPNG();closeExportMenu()">⬇ PNG olarak İndir</button>
+      </div>
+    </div>
     <button class="panel-toggle" id="panelToggle" title="Sağ Panel">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
     </button>
@@ -329,9 +353,9 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
     Ayarlar
   </button>
-  <button class="bnav-btn" onclick="exportPNG()">
+  <button class="bnav-btn" onclick="exportJPG()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-    İndir
+    JPG
   </button>
 </nav>
 
@@ -1441,7 +1465,6 @@ function loadProject(name) {
 //  EXPORT
 // ══════════════════════════════════════════════════════
 function exportPNG() {
-  // Save current selection, render without selection border, then restore
   const savedSel = S.sel;
   S.sel = null;
   render();
@@ -1452,6 +1475,27 @@ function exportPNG() {
   S.sel = savedSel;
   render();
   toast('PNG indirildi ✓');
+}
+
+function exportJPG() {
+  const savedSel = S.sel;
+  S.sel = null;
+  render();
+  // JPG doesn't support transparency — draw on white background
+  const offscreen = document.createElement('canvas');
+  offscreen.width = cv.width;
+  offscreen.height = cv.height;
+  const octx = offscreen.getContext('2d');
+  octx.fillStyle = '#ffffff';
+  octx.fillRect(0, 0, offscreen.width, offscreen.height);
+  octx.drawImage(cv, 0, 0);
+  const a = document.createElement('a');
+  a.download = 'kolaj.jpg';
+  a.href = offscreen.toDataURL('image/jpeg', 0.92);
+  a.click();
+  S.sel = savedSel;
+  render();
+  toast('JPG indirildi ✓');
 }
 
 // ══════════════════════════════════════════════════════
@@ -1556,7 +1600,17 @@ document.getElementById('loadBtn').addEventListener('click', () => {
   const name = prompt('Proje adı:', projects[0]);
   if (name) loadProject(name);
 });
-document.getElementById('exportBtn').addEventListener('click', exportPNG);
+document.getElementById('exportArrow').addEventListener('click', (e) => {
+  e.stopPropagation();
+  document.getElementById('exportMenu').classList.toggle('open');
+});
+function closeExportMenu() {
+  document.getElementById('exportMenu').classList.remove('open');
+}
+document.addEventListener('click', (e) => {
+  const wrap = document.getElementById('exportWrap');
+  if (!wrap.contains(e.target)) closeExportMenu();
+});
 
 // ══════════════════════════════════════════════════════
 //  BOOT
